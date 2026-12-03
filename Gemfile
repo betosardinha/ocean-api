@@ -11,9 +11,6 @@ group :development do
 end
 
 group :development, :test do
-  # Tests
-  gem "rspec-rails", "~> 8.1"
-
   # Linting
   gem "rubocop-rails-omakase", "~> 1.1", require: false
   gem "rubocop-rspec", "~> 3.10", require: false
@@ -22,6 +19,10 @@ end
 group :test do
   # Test Database
   gem "sqlite3", "~> 2.1"
+
+  # Tests
+  gem "rspec", "~> 3.13.2"
+  gem "factory_bot", "~> 6.7"
 
   # Coverage
   gem "simplecov", "~> 1.3", require: false
