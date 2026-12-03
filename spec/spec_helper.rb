@@ -13,7 +13,7 @@ unless ENV["COVERAGE"] == "false"
   SimpleCov.start do
     skip %r{^/spec/}
     skip "lib/ocean/api/version.rb"
-    track_files "lib/**/*.rb"
+    cover "lib/**/*.rb"
     enable_coverage :branch
   end
 end

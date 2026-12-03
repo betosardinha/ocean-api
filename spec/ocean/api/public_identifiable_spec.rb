@@ -40,7 +40,7 @@ RSpec.describe Ocean::Api::PublicIdentifiable do
     context "when id is not a uuid format" do
       let(:user) { create(:user, id: "12345") }
 
-      it "raises Ocean::Api::MissingPublicPrefix" do
+      it "raises Ocean::Api::NonUuidPrimaryKey" do
         expect { user.public_id }.to raise_error(Ocean::Api::NonUuidPrimaryKey)
       end
     end
@@ -65,43 +65,43 @@ RSpec.describe Ocean::Api::PublicIdentifiable do
     context "when the token is nil" do
       let(:token) { nil }
 
-      it { expect { find_user }.to raise_error(ActiveRecord::RecordNotFound) }
+      it { expect { find_user }.to raise_error(Ocean::Api::PublicIdNotFound) }
     end
 
     context "when the token is blank" do
       let(:token) { "" }
 
-      it { expect { find_user }.to raise_error(ActiveRecord::RecordNotFound) }
+      it { expect { find_user }.to raise_error(Ocean::Api::PublicIdNotFound) }
     end
 
     context "when the prefix belongs to another model" do
       let(:token) { "sess_123" }
 
-      it { expect { find_user }.to raise_error(ActiveRecord::RecordNotFound) }
+      it { expect { find_user }.to raise_error(Ocean::Api::PublicIdNotFound) }
     end
 
     context "when the token has no prefix" do
       let(:token) { "123" }
 
-      it { expect { find_user }.to raise_error(ActiveRecord::RecordNotFound) }
+      it { expect { find_user }.to raise_error(Ocean::Api::PublicIdNotFound) }
     end
 
     context "when the encoded part is not valid base64" do
       let(:token) { "user_123!!" }
 
-      it { expect { find_user }.to raise_error(ActiveRecord::RecordNotFound) }
+      it { expect { find_user }.to raise_error(Ocean::Api::PublicIdNotFound) }
     end
 
     context "when the encoded part is not a uuid" do
       let(:token) { "user_#{Base64.urlsafe_encode64('invalid', padding: false)}" }
 
-      it { expect { find_user }.to raise_error(ActiveRecord::RecordNotFound) }
+      it { expect { find_user }.to raise_error(Ocean::Api::PublicIdNotFound) }
     end
 
     context "when no record has that id" do
-      let(:token) { "user_123" }
+      let(:token) { User.new(id: SecureRandom.uuid).public_id }
 
-      it { expect { find_user }.to raise_error(ActiveRecord::RecordNotFound) }
+      it { expect { find_user }.to raise_error(Ocean::Api::PublicIdNotFound) }
     end
   end
 end
