@@ -1,0 +1,11 @@
+services:
+  gem:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - .:/ocean-api
+      - bundle:/usr/local/bundle
+
+volumes:
+  bundle:

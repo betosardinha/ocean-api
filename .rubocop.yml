@@ -1,0 +1,11 @@
+inherit_gem: { rubocop-rails-omakase: rubocop.yml }
+
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 4.0
+
+plugins:
+  - rubocop-rspec
+
+Gemspec:
+  Enabled: true
