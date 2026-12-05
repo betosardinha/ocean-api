@@ -27,6 +27,7 @@ Gem::Specification.new do |spec|
           Gemfile
           .gitignore
           .rspec
+          .ruby-version
           spec/
           .github/
           .rubocop.yml
