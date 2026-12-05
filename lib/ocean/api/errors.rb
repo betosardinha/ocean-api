@@ -21,5 +21,11 @@ module Ocean
         super("Couldn't find #{model} with public_id=#{token}", model, "public_id", token)
       end
     end
+
+    class MissingImplementation < Error
+      def initialize(klass, method_name)
+        super("#{klass} must implement ##{method_name}")
+      end
+    end
   end
 end
