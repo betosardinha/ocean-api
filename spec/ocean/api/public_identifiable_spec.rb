@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 RSpec.describe Ocean::Api::PublicIdentifiable do
   describe ".public_prefix" do
     it "stores the prefix as a string" do
@@ -70,6 +68,12 @@ RSpec.describe Ocean::Api::PublicIdentifiable do
 
     context "when the token is blank" do
       let(:token) { "" }
+
+      it { expect { find_user }.to raise_error(Ocean::Api::PublicIdNotFound) }
+    end
+
+    context "when the token is not a string" do
+      let(:token) { 123 }
 
       it { expect { find_user }.to raise_error(Ocean::Api::PublicIdNotFound) }
     end

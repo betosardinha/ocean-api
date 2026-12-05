@@ -19,7 +19,7 @@ module Ocean
 
         def find_by_public_id!(token)
           raise Ocean::Api::MissingPublicPrefix, name if public_id_prefix.blank?
-          public_id_not_found!(token) if token.blank?
+          public_id_not_found!(token) unless token.is_a?(String) && token.present?
 
           expected_prefix = "#{public_id_prefix}_"
           public_id_not_found!(token) unless token.start_with?(expected_prefix)

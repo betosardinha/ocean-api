@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
 RSpec.describe Ocean::Api::Schemas::ListSchema do
-  subject(:schemer) { JSONSchemer.schema(described_class.build(UserSchema.new).deep_stringify_keys) }
+  subject(:schema) { described_class.build(UserSchema.new) }
 
+  let(:schemer) { JSONSchemer.schema(schema.deep_stringify_keys) }
   let(:users) { create_list(:user, 2) }
   let(:serializer) do
     ActiveModel::Serializer::CollectionSerializer.new(users, serializer: Ocean::Api::Serializers::RecordSerializer)
@@ -10,7 +11,7 @@ RSpec.describe Ocean::Api::Schemas::ListSchema do
   let(:json) { JSON.parse(Ocean::Api::Serializers::EnvelopeAdapter.new(serializer).serializable_hash.to_json) }
 
   it "uses the data schema for each item" do
-    expect(described_class.build(UserSchema.new).dig(:properties, :data, :items)).to eq(UserSchema.new.schema)
+    expect(schema.dig(:properties, :data, :items)).to eq(UserSchema.new.schema)
   end
 
   it "matches the envelope adapter output" do

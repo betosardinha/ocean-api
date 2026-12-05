@@ -80,6 +80,22 @@ RSpec.describe Ocean::Api::Parameters do
         expect(user.address).to be_nil
       end
     end
+
+    context "when params is a plain hash" do
+      subject(:user) { UserParams.build!(input) }
+
+      it "builds the parameters" do
+        expect(user).to have_attributes(name: "Test User", posts: %w[post1 post2])
+      end
+    end
+
+    context "when params is nil" do
+      subject(:user) { UserParams.build!(nil) }
+
+      it "raises a validation error" do
+        expect { user }.to raise_error(ActiveModel::ValidationError, /Name can't be blank/)
+      end
+    end
   end
 
   context "when a nested object is assigned as nil" do

@@ -2,7 +2,9 @@ PATH
   remote: .
   specs:
     ocean-api (0.1.0)
+      actionpack (~> 8.1)
       active_model_serializers (~> 0.10.16)
+      activemodel (~> 8.1)
       activerecord (~> 8.1)
       base64 (~> 0.3)
       railties (~> 8.1)
@@ -258,7 +260,7 @@ DEPENDENCIES
   json_schemer (~> 2.5)
   ocean-api!
   rake (~> 13.0)
-  rspec (~> 3.13.2)
+  rspec (~> 3.13)
   rubocop-rails-omakase (~> 1.1)
   rubocop-rspec (~> 3.10)
   simplecov (~> 1.3)

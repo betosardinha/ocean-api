@@ -47,6 +47,8 @@ module Ocean
       end
 
       def self.build!(params)
+        params = ActionController::Parameters.new(params.to_h) unless params.is_a?(ActionController::Parameters)
+
         new(params.permit(*permitted_attributes)).tap(&:validate!)
       end
 

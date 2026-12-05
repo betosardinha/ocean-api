@@ -21,7 +21,7 @@ group :test do
   gem "sqlite3", "~> 2.1"
 
   # Tests
-  gem "rspec", "~> 3.13.2"
+  gem "rspec", "~> 3.13"
   gem "factory_bot", "~> 6.7"
   gem "json_schemer", "~> 2.5"
 

@@ -5,6 +5,7 @@ require "active_support"
 require "active_support/concern"
 require "active_record"
 require "active_model_serializers"
+require "action_controller/metal/strong_parameters"
 
 require_relative "api/version"
 require_relative "api/errors"
