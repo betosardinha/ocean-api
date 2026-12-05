@@ -6,7 +6,7 @@ RSpec.describe Ocean::Api::ErrorHandling do
   end
 
   let(:body) { "{}" }
-  let(:env) { { "CONTENT_TYPE" => "application/json" } }
+  let(:env) { { "CONTENT_TYPE" => "application/json", "action_dispatch.logger" => Logger.new(nil) } }
   let(:json) { JSON.parse(response.body, symbolize_names: true) }
 
   context "when params fail validation" do

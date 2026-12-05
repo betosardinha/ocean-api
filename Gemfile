@@ -23,6 +23,7 @@ group :test do
   # Tests
   gem "rspec", "~> 3.13.2"
   gem "factory_bot", "~> 6.7"
+  gem "json_schemer", "~> 2.5"
 
   # Coverage
   gem "simplecov", "~> 1.3", require: false
