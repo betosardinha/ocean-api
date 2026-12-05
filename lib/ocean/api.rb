@@ -12,6 +12,7 @@ require_relative "api/public_identifiable"
 require_relative "api/serializers/envelope_adapter"
 require_relative "api/serializers/record_serializer"
 require_relative "api/serializers/error_serializer"
+require_relative "api/parameters"
 
 # simplecov:disable
 require_relative "api/railtie" if defined?(Rails::Railtie)

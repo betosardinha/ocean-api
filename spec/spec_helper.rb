@@ -22,6 +22,7 @@ require "ocean/api"
 require "factory_bot"
 
 require_relative "support/database"
+require_relative "support/parameters"
 
 FactoryBot.find_definitions
 
