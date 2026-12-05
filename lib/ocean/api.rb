@@ -14,6 +14,7 @@ require_relative "api/serializers/record_serializer"
 require_relative "api/serializers/error_serializer"
 require_relative "api/parameters"
 require_relative "api/base_service"
+require_relative "api/error_handling"
 
 # simplecov:disable
 require_relative "api/railtie" if defined?(Rails::Railtie)

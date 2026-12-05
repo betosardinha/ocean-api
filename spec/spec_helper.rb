@@ -24,6 +24,7 @@ require "factory_bot"
 require_relative "support/database"
 require_relative "support/parameters"
 require_relative "support/services"
+require_relative "support/controllers"
 
 FactoryBot.find_definitions
 

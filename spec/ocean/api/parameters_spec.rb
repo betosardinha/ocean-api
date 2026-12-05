@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 RSpec.describe Ocean::Api::Parameters do
   subject(:user) { UserParams.build!(ActionController::Parameters.new(input)) }
 
@@ -82,19 +80,19 @@ RSpec.describe Ocean::Api::Parameters do
         expect(user.address).to be_nil
       end
     end
+  end
 
-    context "when a nested object is assigned as nil" do
-      it "keeps it nil" do
-        expect(UserParams.new(address: nil).address).to be_nil
-      end
+  context "when a nested object is assigned as nil" do
+    it "keeps it nil" do
+      expect(UserParams.new(address: nil).address).to be_nil
     end
+  end
 
-    context "when a nested object is assigned as an instance" do
-      let(:address) { AddressParams.new(city: "São Paulo") }
+  context "when a nested object is assigned as an instance" do
+    let(:address) { AddressParams.new(city: "São Paulo") }
 
-      it "keeps it as is" do
-        expect(UserParams.new(address:).address).to be(address)
-      end
+    it "keeps it as is" do
+      expect(UserParams.new(address:).address).to be(address)
     end
   end
 end
