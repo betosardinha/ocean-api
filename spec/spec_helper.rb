@@ -2,19 +2,13 @@
 
 unless ENV["COVERAGE"] == "false"
   require "simplecov"
-  require "undercover/simplecov_formatter"
-
-  SimpleCov::Formatter::Undercover.output_filename = "undercover.json"
-  SimpleCov.formatters = [
-    SimpleCov::Formatter::HTMLFormatter,
-    SimpleCov::Formatter::Undercover
-  ]
 
   SimpleCov.start do
     skip %r{^/spec/}
     skip "lib/ocean/api/version.rb"
     cover "lib/**/*.rb"
     enable_coverage :branch
+    minimum_coverage line: 100, branch: 100
   end
 end
 

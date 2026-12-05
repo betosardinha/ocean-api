@@ -27,5 +27,4 @@ group :test do
 
   # Coverage
   gem "simplecov", "~> 1.3", require: false
-  gem "undercover", "~> 0.9", require: false
 end

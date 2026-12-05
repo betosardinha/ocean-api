@@ -18,7 +18,7 @@ test:
 
 .PHONY: spec
 spec:
-	$(COMPOSE) run --rm gem bundle exec rspec
+	$(COMPOSE) run --rm $(if $(file),-e COVERAGE=false) gem bundle exec rspec $(file)
 
 .PHONY: lint
 lint:
